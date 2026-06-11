@@ -1,0 +1,40 @@
+/*
+ * Nama: Echa Priwidia
+ * Kelas: TK1B
+ * Desk: materi Exception Handler
+ */
+package Praktikum11062026;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+/**
+ *
+ * @author Echa2
+ */
+public class CekAngka {
+    
+    public static void main(String[] args) {
+        // TODO code application logic here
+        Scanner input = new Scanner(System.in);
+        int a,b;
+        int hasil;
+       try{
+        System.out.print("Masukan bilangan pertama :");
+        a = input.nextInt();
+        System.out.print("Masukan bilangan kedua :");
+        b = input.nextInt();
+        hasil = a/b;
+        System.out.print(a+"/ "+b+" = "+hasil);
+       } catch(InputMismatchException e){
+           System.out.println("Masukan nilai berupa angka!");
+       } catch(ArithmeticException e){
+           System.out.println("Nilai ke 2/penyebut tidak boleh 0!");
+       } catch(Exception e){
+           System.out.println("Error tidak terduga"+e.getMessage());
+       } finally {
+           System.out.println("Pengecekan nilai selesai");
+       }
+    }
+    
+}
